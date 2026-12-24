@@ -1,0 +1,103 @@
+/* ========================================
+   HyprWave - Tokyo Night Theme
+   Deep twilight indigo with electric blue & violet accents
+   ======================================== */
+
+:root {
+    /* Background Colors - Tokyo Night Storm */
+    --bg-primary: rgba(26, 27, 38, 0.80);
+    --bg-secondary: rgba(36, 40, 59, 0.80);
+    --bg-album-cover: rgba(31, 35, 53, 0.88);
+    --bg-album-secondary: rgba(41, 46, 66, 0.88);
+
+    /* Button Colors - Default (Prev/Next) - Storm Slate */
+    --btn-default: rgba(86, 95, 137, 0.85);
+    --btn-default-secondary: rgba(65, 72, 104, 0.85);
+    --btn-default-hover: rgba(105, 118, 168, 0.92);
+    --btn-default-hover-secondary: rgba(86, 95, 137, 0.92);
+
+    /* Button Colors - Play/Pause - Electric Blue */
+    --btn-play: rgba(122, 162, 247, 0.95);
+    --btn-play-secondary: rgba(100, 142, 235, 0.95);
+    --btn-play-hover: rgba(145, 182, 255, 0.98);
+    --btn-play-hover-secondary: rgba(122, 162, 247, 0.98);
+    --btn-play-active: rgba(92, 130, 218, 0.95);
+    --btn-play-active-secondary: rgba(78, 114, 198, 0.95);
+
+    /* Button Colors - Expand - Tokyo Violet */
+    --btn-expand: rgba(187, 154, 247, 0.95);
+    --btn-expand-secondary: rgba(164, 128, 232, 0.95);
+    --btn-expand-hover: rgba(205, 178, 255, 0.98);
+    --btn-expand-hover-secondary: rgba(187, 154, 247, 0.98);
+    --btn-expand-active: rgba(150, 112, 218, 0.95);
+    --btn-expand-active-secondary: rgba(132, 95, 198, 0.95);
+
+    /* Progress Bar Colors */
+    --progress-bg: rgba(65, 72, 104, 0.35);
+    --progress-fill-start: rgba(125, 207, 255, 0.95);
+    --progress-fill-end: rgba(187, 154, 247, 0.95);
+
+    /* Slider Handle Colors */
+    --handle-color: rgba(122, 162, 247, 0.98);
+    --handle-hover: rgba(125, 207, 255, 1.0);
+    --handle-border: rgba(187, 154, 247, 0.65);
+    --handle-shadow: rgba(122, 162, 247, 0.6);
+
+    /* Text Colors */
+    --text-primary: rgba(192, 202, 245, 0.96);
+    --text-secondary: rgba(169, 177, 214, 0.88);
+    --text-tertiary: rgba(154, 165, 206, 0.78);
+    --text-muted: rgba(86, 95, 137, 0.85);
+
+    /* Border Colors */
+    --border-primary: rgba(122, 162, 247, 0.30);
+    --border-button: rgba(122, 162, 247, 0.28);
+    --border-button-hover: rgba(125, 207, 255, 0.50);
+    --border-play: rgba(122, 162, 247, 0.45);
+    --border-play-hover: rgba(125, 207, 255, 0.60);
+    --border-expand: rgba(187, 154, 247, 0.45);
+    --border-expand-hover: rgba(205, 178, 255, 0.60);
+
+    /* Shadow Colors */
+    --shadow-default: rgba(10, 12, 20, 0.6);
+    --shadow-button: rgba(10, 12, 20, 0.45);
+    --shadow-play: rgba(122, 162, 247, 0.45);
+    --shadow-play-hover: rgba(125, 207, 255, 0.65);
+    --shadow-expand: rgba(187, 154, 247, 0.45);
+    --shadow-expand-hover: rgba(205, 178, 255, 0.65);
+    --shadow-focus: rgba(122, 162, 247, 0.7);
+
+    /* Spacing & Sizes */
+    --border-radius-container: 100px;
+    --border-radius-section: 20px;
+    --border-radius-album: 16px;
+    --border-radius-button: 50%;
+    --border-radius-progress: 2px;
+
+    --padding-container: 12px;
+    --padding-section: 16px;
+}
+
+/* Visualizer bars - cyan to blue to violet neon glow */
+.visualizer-bar {
+    background: linear-gradient(180deg,
+        rgba(125, 207, 255, 0.98),
+        rgba(122, 162, 247, 0.98),
+        rgba(187, 154, 247, 0.98));
+    border-radius: 0px;
+    transition: all 0.05s ease-out;
+    margin: 0px;
+    min-width: 1px;
+    min-height: 3px;
+    box-shadow: 0 0 14px rgba(122, 162, 247, 0.75),
+                0 0 8px rgba(187, 154, 247, 0.55);
+}
+
+.vertical-display-label {
+    font-family: 'VT323', monospace;
+    font-size: 28px;
+    font-weight: bold;
+    color: rgba(125, 207, 255, 0.98);
+    letter-spacing: 0px;
+    line-height: 1.2;
+}
