@@ -1,5 +1,5 @@
 #!/bin/bash
-# HyprWave Toggle Script
+# hyprwave Toggle Script
 
 ACTION="$1"
 ARG="$2"
@@ -8,22 +8,25 @@ CONFIG_FILE="$HOME/.config/hyprwave/config.conf"
 LOG_FILE="/tmp/hyprwave-toggle.log"
 
 if [ -z "$ACTION" ]; then
-    echo "Usage: hyprwave-toggle {visibility|expand|play|next|prev|set-position|set-theme}"
+    echo "Usage: hyprwave-toggle {visibility|expand|volume|play|next|prev|set-position|set-theme|set-scale|set-glass}"
     exit 1
 fi
 
-# Function to update config file
+# Function to update or insert a key under [General] in config file
 update_config() {
     local key="$1"
     local value="$2"
-    
+
     if [ ! -f "$CONFIG_FILE" ]; then
         echo "Error: Config file not found at $CONFIG_FILE"
         exit 1
     fi
-    
-    # Update the config file
-    sed -i "s/^$key = .*/$key = $value/" "$CONFIG_FILE"
+
+    if grep -q "^$key = " "$CONFIG_FILE"; then
+        sed -i "s/^$key = .*/$key = $value/" "$CONFIG_FILE"
+    else
+        sed -i "/^\[General\]/a $key = $value" "$CONFIG_FILE"
+    fi
 }
 
 # Function to get hyprwave PID (not this script)
@@ -98,56 +101,93 @@ if [ "$ACTION" = "set-theme" ]; then
     
     if [ -n "$HYPRWAVE_PID" ]; then
         echo "Changing theme to: $ARG"
-        
-        # 1. Hide current instance
-        kill -SIGUSR1 "$HYPRWAVE_PID" 2>/dev/null
-        
-        # 2. Wait for slide-out animation
-        sleep 0.4
-        
-        # 3. Concatenate theme + layout into user's style.css
+
+        # Concatenate theme + layout into user's style.css and hot-reload live via SIGHUP
         cat "$THEME_FILE" "$LAYOUT_FILE" > "$STYLE_FILE"
-        
-        # 4. Kill current instance
-        kill -TERM "$HYPRWAVE_PID" 2>/dev/null
-        
-        # 5. Wait for process to fully exit
-        sleep 0.3
-        
-        # 6. Find hyprwave binary
-        HYPRWAVE_BIN=$(which hyprwave 2>/dev/null)
-        
-        if [ -z "$HYPRWAVE_BIN" ]; then
-            # Try common locations
-            if [ -x "$HOME/.local/bin/hyprwave" ]; then
-                HYPRWAVE_BIN="$HOME/.local/bin/hyprwave"
-            elif [ -x "/usr/bin/hyprwave" ]; then
-                HYPRWAVE_BIN="/usr/bin/hyprwave"
-            else
-                echo "❌ Error: Could not find hyprwave binary"
-                exit 1
-            fi
-        fi
-        
-        # 7. Restart hyprwave with --start-hidden (will slide in with new theme)
-        "$HYPRWAVE_BIN" --start-hidden >> "$LOG_FILE" 2>&1 &
-        
-        # Give it a moment to start
-        sleep 0.3
-        
-        # Verify it started
-        if pgrep -x hyprwave > /dev/null; then
-            echo "✅ Theme changed to: $ARG"
-        else
-            echo "⚠️  Theme updated but hyprwave failed to restart"
-            echo "   Check log: $LOG_FILE"
-        fi
+        kill -HUP "$HYPRWAVE_PID" 2>/dev/null
+        echo "✅ Theme changed to: $ARG (live reload)"
     else
         # Just update theme if not running
         cat "$THEME_FILE" "$LAYOUT_FILE" > "$STYLE_FILE"
         echo "✅ Theme updated. Start hyprwave to see changes."
     fi
     
+    exit 0
+fi
+
+# Handle set-scale (live reload via SIGHUP, no restart required)
+if [ "$ACTION" = "set-scale" ]; then
+    if [ -z "$ARG" ]; then
+        echo "Usage: hyprwave-toggle set-scale {auto|1|2|3|4}"
+        exit 1
+    fi
+
+    case "$ARG" in
+        auto|1|2|3|4)
+            ;;
+        *)
+            echo "Invalid scale: $ARG"
+            echo "Valid values: auto, 1, 2, 3, 4"
+            exit 1
+            ;;
+    esac
+
+    update_config "card_scale" "$ARG"
+
+    HYPRWAVE_PID=$(get_hyprwave_pid)
+    if [ -n "$HYPRWAVE_PID" ]; then
+        kill -HUP "$HYPRWAVE_PID" 2>/dev/null
+        echo "✅ Card scale set to: $ARG (live reload)"
+    else
+        echo "✅ Card scale set to: $ARG. Start hyprwave to see changes."
+    fi
+    exit 0
+fi
+
+# Handle set-glass (live Liquid Glass toggle or opacity 0.15-0.95 via SIGHUP)
+if [ "$ACTION" = "set-glass" ]; then
+    if [ -z "$ARG" ]; then
+        echo "Usage: hyprwave-toggle set-glass {on|off|0.15..0.95}"
+        exit 1
+    fi
+
+    GLASS_VAL=""
+    GLASS_OPACITY=""
+    case "$ARG" in
+        on|true)
+            GLASS_VAL="true"
+            ;;
+        off|false)
+            GLASS_VAL="false"
+            ;;
+        *)
+            if echo "$ARG" | grep -qE '^0?\.[0-9]+$|^1(\.0+)?$'; then
+                GLASS_VAL="true"
+                GLASS_OPACITY="$ARG"
+            else
+                echo "Invalid value: $ARG"
+                echo "Valid values: on, off, or an opacity from 0.15 to 0.95 (e.g. 0.65)"
+                exit 1
+            fi
+            ;;
+    esac
+
+    update_config "liquid_glass" "$GLASS_VAL"
+    if [ -n "$GLASS_OPACITY" ]; then
+        update_config "glass_opacity" "$GLASS_OPACITY"
+    fi
+
+    HYPRWAVE_PID=$(get_hyprwave_pid)
+    if [ -n "$HYPRWAVE_PID" ]; then
+        kill -HUP "$HYPRWAVE_PID" 2>/dev/null
+        if [ -n "$GLASS_OPACITY" ]; then
+            echo "✅ Liquid Glass enabled at opacity $GLASS_OPACITY (live reload)"
+        else
+            echo "✅ Liquid Glass set to: $GLASS_VAL (live reload)"
+        fi
+    else
+        echo "✅ Liquid Glass updated. Start hyprwave to see changes."
+    fi
     exit 0
 fi
 
@@ -190,11 +230,16 @@ if [ "$ACTION" = "set-position" ]; then
         # 5. Wait for process to fully exit
         sleep 0.3
         
-        # 6. Find hyprwave binary
-        HYPRWAVE_BIN=$(which hyprwave 2>/dev/null)
-        
+        # 6. Find hyprwave binary (prefer sibling binary when running from a source dir)
+        SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+        HYPRWAVE_BIN=""
+        if [ -x "$SCRIPT_DIR/hyprwave" ]; then
+            HYPRWAVE_BIN="$SCRIPT_DIR/hyprwave"
+        else
+            HYPRWAVE_BIN=$(which hyprwave 2>/dev/null)
+        fi
+
         if [ -z "$HYPRWAVE_BIN" ]; then
-            # Try common locations
             if [ -x "$HOME/.local/bin/hyprwave" ]; then
                 HYPRWAVE_BIN="$HOME/.local/bin/hyprwave"
             elif [ -x "/usr/bin/hyprwave" ]; then
@@ -205,15 +250,15 @@ if [ "$ACTION" = "set-position" ]; then
                 exit 1
             fi
         fi
-        
+
         echo "Using binary: $HYPRWAVE_BIN" > "$LOG_FILE"
-        
-        # 7. Restart hyprwave with --start-hidden
-        # Try different methods
-        
-        # Method 1: Simple background with full path
-        "$HYPRWAVE_BIN" --start-hidden >> "$LOG_FILE" 2>&1 &
-        RESTART_PID=$!
+
+        # 7. Restart hyprwave with --start-hidden (from SCRIPT_DIR if using local build)
+        if [ "$HYPRWAVE_BIN" = "$SCRIPT_DIR/hyprwave" ]; then
+            (cd "$SCRIPT_DIR" && "$HYPRWAVE_BIN" --start-hidden >> "$LOG_FILE" 2>&1 &)
+        else
+            "$HYPRWAVE_BIN" --start-hidden >> "$LOG_FILE" 2>&1 &
+        fi
         
         # Give it a moment to start
         sleep 0.3
@@ -263,9 +308,12 @@ case "$ACTION" in
     prev)
         kill -SIGRTMIN+2 "$HYPRWAVE_PID"
         ;;
+    volume)
+        kill -SIGRTMIN+3 "$HYPRWAVE_PID"
+        ;;
     *)
         echo "Invalid action: $ACTION"
-        echo "Usage: hyprwave-toggle {visibility|expand|play|next|prev|set-position|set-theme}"
+        echo "Usage: hyprwave-toggle {visibility|expand|volume|play|next|prev|set-position|set-theme|set-scale|set-glass}"
         exit 1
         ;;
 esac
