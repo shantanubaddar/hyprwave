@@ -1,5 +1,5 @@
 #!/bin/bash
-# hyprwave Toggle Script
+# HyprWave Toggle Script
 
 ACTION="$1"
 ARG="$2"
@@ -253,12 +253,13 @@ if [ "$ACTION" = "set-position" ]; then
 
         echo "Using binary: $HYPRWAVE_BIN" > "$LOG_FILE"
 
-        # 7. Restart hyprwave with --start-hidden (from SCRIPT_DIR if using local build)
+        # 7. Restart hyprwave with --start-hidden (detached from caller FDs; keep SIGHUP enabled)
         if [ "$HYPRWAVE_BIN" = "$SCRIPT_DIR/hyprwave" ]; then
-            (cd "$SCRIPT_DIR" && "$HYPRWAVE_BIN" --start-hidden >> "$LOG_FILE" 2>&1 &)
+            (cd "$SCRIPT_DIR" && exec "$HYPRWAVE_BIN" --start-hidden) </dev/null >> "$LOG_FILE" 2>&1 &
         else
-            "$HYPRWAVE_BIN" --start-hidden >> "$LOG_FILE" 2>&1 &
+            "$HYPRWAVE_BIN" --start-hidden </dev/null >> "$LOG_FILE" 2>&1 &
         fi
+        disown 2>/dev/null || true
         
         # Give it a moment to start
         sleep 0.3
