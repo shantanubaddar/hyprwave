@@ -250,6 +250,12 @@ gchar *default_config =
     "# Margin from the screen edge (in pixels)\n"
     "margin = 10\n"
     "\n"
+    "# Layer to render on: background, bottom, top, or overlay\n"
+    "layer = overlay\n"
+    "\n"
+    "# Exclusive zone: 0 = respect other bars (waybar), -1 = overlap everything\n"
+    "exclusive_zone = 0\n"
+    "\n"
     "# Auto-scale entire UI (control bar, buttons, visualizer, notifications) to screen size\n"
     "auto_scale = true\n"
     "\n"
@@ -332,6 +338,8 @@ gchar *default_config =
 // Set defaults
 config->edge = EDGE_RIGHT;
 config->margin = 10;
+config->layer = GTK_LAYER_SHELL_LAYER_OVERLAY;
+config->exclusive_zone = 0;
 config->monitor_name = NULL;
 config->auto_scale = TRUE;
 config->liquid_glass = FALSE;
@@ -380,6 +388,28 @@ config->player_preference_count = 0;
         gint margin_val = g_key_file_get_integer(keyfile, "General", "margin", &error);
         if (!error) {
             config->margin = (margin_val < 0) ? 0 : margin_val;
+        } else {
+            g_clear_error(&error);
+        }
+
+        gchar *layer_str = g_key_file_get_string(keyfile, "General", "layer", NULL);
+        if (layer_str) {
+            g_strstrip(layer_str);
+            if (g_ascii_strcasecmp(layer_str, "background") == 0) {
+                config->layer = GTK_LAYER_SHELL_LAYER_BACKGROUND;
+            } else if (g_ascii_strcasecmp(layer_str, "bottom") == 0) {
+                config->layer = GTK_LAYER_SHELL_LAYER_BOTTOM;
+            } else if (g_ascii_strcasecmp(layer_str, "top") == 0) {
+                config->layer = GTK_LAYER_SHELL_LAYER_TOP;
+            } else {
+                config->layer = GTK_LAYER_SHELL_LAYER_OVERLAY;
+            }
+            g_free(layer_str);
+        }
+
+        gint excl_val = g_key_file_get_integer(keyfile, "General", "exclusive_zone", &error);
+        if (!error) {
+            config->exclusive_zone = excl_val;
         } else {
             g_clear_error(&error);
         }
