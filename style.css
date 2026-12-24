@@ -101,11 +101,11 @@
     letter-spacing: 0px;
     line-height: 1.2;
 }
-/* CRITICAL: Disable CSS transitions during JavaScript animations */
+/* CRITICAL: Disable CSS transitions during morph animations */
 .no-transition,
 .no-transition * {
-    transition: none !important;
-    animation: none !important;
+    transition: none;
+    animation: none;
 }
 
 /* ========================================
@@ -242,40 +242,47 @@ window > * {
 }
 
 /* ========================================
-   Progress Bar - FIXED FOR GTK4
+   Progress Bar - GTK4 GtkScale Styling
    ======================================== */
 
-.track-progress {
-    min-height: 4px;
-    margin-top: 8px;
-    margin-bottom: 4px;
+scale.track-progress {
+    padding: 4px 0;
+    margin-top: 6px;
+    margin-bottom: 2px;
 }
 
-/* The background track */
-.track-progress trough {
+scale.track-progress > trough {
     background: var(--progress-bg);
-    border-radius: var(--border-radius-progress);
-    min-height: 4px;
+    border-radius: 999px;
+    min-height: 5px;
+    border: 1px solid var(--border-primary);
 }
 
-/* The filled progress portion - GTK4 specific */
-.track-progress progress {
+scale.track-progress > trough > highlight {
     background: linear-gradient(90deg, var(--progress-fill-start), var(--progress-fill-end));
-    border-radius: var(--border-radius-progress);
-    min-height: 4px;
+    border-radius: 999px;
+    min-height: 5px;
 }
 
-/* GTK4 also needs this for the fill bar to show */
-progressbar trough {
-    background: var(--progress-bg);
-    border-radius: var(--border-radius-progress);
-    min-height: 4px;
+scale.track-progress > trough > slider {
+    min-width: 12px;
+    min-height: 12px;
+    margin: -4px;
+    padding: 0;
+    border-radius: 999px;
+    background: var(--handle-color);
+    border: 1.5px solid var(--handle-border);
+    box-shadow: 0 0 8px var(--handle-shadow);
+    transition: transform 0.15s ease;
 }
 
-progressbar progress {
-    background: linear-gradient(90deg, var(--progress-fill-start), var(--progress-fill-end));
-    border-radius: var(--border-radius-progress);
-    min-height: 4px;
+scale.track-progress > trough > slider:hover {
+    background: var(--handle-hover);
+    transform: scale(1.15);
+}
+
+scale.track-progress > trough > slider:active {
+    transform: scale(0.95);
 }
 
 /* ========================================
@@ -413,9 +420,8 @@ button:focus {
     background: linear-gradient(145deg, var(--bg-primary), var(--bg-secondary));
     border-radius: var(--border-radius-section);
     border: 1px solid var(--border-primary);
-    padding: 10px 12px;  /* Reduced from 12px to 10px vertical padding */
-    min-width: 280px;    /* Reduced from 320px */
-    max-width: 300px;    /* Added max-width */
+    padding: 10px 12px;
+    min-width: 280px;
 }
 
 .notification-album {
@@ -448,79 +454,74 @@ button:focus {
 }
 
 /* ========================================
-   Volume Control Styles
+   Volume Control Styles - Cohesive GTK4 Scale
    ======================================== */
 
 .volume-container {
     background: linear-gradient(145deg, var(--bg-primary), var(--bg-secondary));
     border-radius: var(--border-radius-section);
     border: 1px solid var(--border-primary);
-    padding: 12px;
-    margin: 0px;
+    padding: 10px 10px;
+    margin-top: 2px;
+    margin-bottom: 2px;
 }
 
 .volume-icon {
-    min-width: 20px;
-    min-height: 20px;
+    color: var(--text-primary);
+    min-width: 18px;
+    min-height: 18px;
 }
 
 .volume-percentage {
     color: var(--text-primary);
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 600;
-    min-width: 40px;
+    min-width: 34px;
 }
 
-/* Volume slider - similar to progress bar but with different colors */
-.volume-slider {
-    min-height: 24px;
-    min-width: 24px;
+scale.volume-slider {
+    padding: 4px;
 }
 
-/* The background track */
-.volume-slider trough {
+scale.volume-slider > trough {
     background: var(--progress-bg);
-    border-radius: var(--border-radius-progress);
-    min-height: 6px;
-    min-width: 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border-primary);
+    min-height: 5px;
+    min-width: 5px;
 }
 
-/* The filled portion */
-.volume-slider progress {
-    background: linear-gradient(90deg, var(--btn-default), var(--btn-default-secondary));
-    border-radius: var(--border-radius-progress);
-    min-height: 6px;
-    min-width: 6px;
+scale.volume-slider.horizontal > trough > highlight {
+    background: linear-gradient(90deg, var(--progress-fill-start), var(--progress-fill-end));
+    border-radius: 999px;
+    min-height: 5px;
 }
 
-/* The slider handle */
-.volume-slider slider {
-    min-height: 16px;
-    min-width: 16px;
-    background: linear-gradient(135deg, var(--btn-default), var(--btn-default-secondary));
-    border: 2px solid var(--border-button);
-    border-radius: 50%;
-
+scale.volume-slider.vertical > trough > highlight {
+    background: linear-gradient(0deg, var(--progress-fill-start), var(--progress-fill-end));
+    border-radius: 999px;
+    min-width: 5px;
 }
 
-.volume-slider slider:hover {
-    background: linear-gradient(135deg, var(--btn-default-hover), var(--btn-default-hover-secondary));
-    border-color: var(--border-button-hover);
-    transform: scale(1.1);
+scale.volume-slider > trough > slider {
+    min-height: 12px;
+    min-width: 12px;
+    margin: -4px;
+    padding: 0;
+    border-radius: 999px;
+    background: var(--handle-color);
+    border: 1.5px solid var(--handle-border);
+    box-shadow: 0 0 8px var(--handle-shadow);
+    transition: transform 0.15s ease;
 }
 
-.volume-slider slider:active {
-    background: linear-gradient(135deg, var(--btn-default), var(--btn-default-secondary));
+scale.volume-slider > trough > slider:hover {
+    background: var(--handle-hover);
+    transform: scale(1.15);
+}
+
+scale.volume-slider > trough > slider:active {
     transform: scale(0.95);
-}
-
-/* GTK4 specific for vertical sliders */
-.volume-slider.vertical trough {
-    min-width: 6px;
-}
-
-.volume-slider.vertical progress {
-    min-width: 6px;
 }
 
 
@@ -535,7 +536,7 @@ button:focus {
     border-radius: 0 0 12px 12px;
 }
 
-Smooth control bar height transitions for idle mode */
+/* Smooth control bar height transitions for idle mode */
 .control-container-horizontal {
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -561,7 +562,61 @@ overlay {
     font-family: 'VT323', monospace;
     font-size: 28px;
     font-weight: bold;
-    color: white; /* Match visualizer bar color */
     letter-spacing: 0px;
     line-height: 1.2;
+    text-shadow: 0 0 8px var(--handle-shadow);
+}
+
+/* ========================================
+   Liquid Glass Mode (macOS Frosted Glass)
+   Pairs with compositor blur + any theme
+   ======================================== */
+
+.liquid-glass .control-container,
+.liquid-glass .control-container-horizontal,
+.liquid-glass .expanded-section,
+.liquid-glass .expanded-section-horizontal,
+.liquid-glass .volume-container,
+.liquid-glass .notification-container {
+    background-image:
+        linear-gradient(155deg,
+            rgba(255, 255, 255, 0.24) 0%,
+            rgba(255, 255, 255, 0.06) 34%,
+            rgba(255, 255, 255, 0.02) 66%,
+            rgba(255, 255, 255, 0.11) 100%),
+        linear-gradient(145deg,
+            color-mix(in srgb, var(--bg-primary) 55%, transparent),
+            color-mix(in srgb, var(--bg-secondary) 55%, transparent));
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.55),
+        inset 1.5px 0 2px rgba(255, 255, 255, 0.22),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.18),
+        inset -1px 0 2px rgba(0, 0, 0, 0.16);
+}
+
+.liquid-glass .track-title,
+.liquid-glass .artist-label,
+.liquid-glass .source-label,
+.liquid-glass .time-remaining,
+.liquid-glass .volume-percentage,
+.liquid-glass .notification-song,
+.liquid-glass .notification-artist,
+.liquid-glass .notification-header {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.liquid-glass .album-cover,
+.liquid-glass .notification-album {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.35),
+        0 4px 12px rgba(0, 0, 0, 0.30);
+}
+
+.liquid-glass .control-button {
+    box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.50),
+        inset 0 -1.5px 2px rgba(0, 0, 0, 0.22),
+        0 2px 8px var(--shadow-button);
 }
