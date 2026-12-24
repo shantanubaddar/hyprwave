@@ -11,6 +11,9 @@ typedef struct {
     GtkWidget *icon;
     GtkWidget *slider;
     GtkWidget *percentage;
+    const gchar *current_icon_name;
+    gboolean is_vertical;
+    gdouble scale;
     gdouble current_volume;
     gdouble pending_volume;  // For throttled updates
     gboolean is_showing;
@@ -19,7 +22,13 @@ typedef struct {
 } VolumeState;
 
 // Initialize volume control
-VolumeState* volume_init(GDBusProxy *mpris_proxy, gboolean is_vertical);
+VolumeState* volume_init(GDBusProxy *mpris_proxy, gboolean is_vertical, gdouble scale);
+
+// Apply updated card scale factor to volume widgets
+void volume_apply_scale(VolumeState *state, gdouble scale);
+
+// Safely update the MPRIS proxy reference (handles ref/unref and NULL)
+void volume_set_proxy(VolumeState *state, GDBusProxy *proxy);
 
 // Show volume control with animation
 void volume_show(VolumeState *state);
