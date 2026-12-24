@@ -6,22 +6,24 @@
 
 typedef struct {
     GtkWidget *window;
+    GtkWidget *revealer;
+    GtkWidget *header_label;
     GtkWidget *album_cover;
     GtkWidget *song_label;
     GtkWidget *artist_label;
     guint hide_timer;
-    guint animation_timer;
-    gint current_offset;
+    guint delay_timer;
+    gint album_size;
     gboolean is_showing;
 } NotificationState;
 
-// Initialize notification system
-NotificationState* notification_init(GtkApplication *app);
+// Initialize notification system (optionally pinned to a specific monitor)
+NotificationState* notification_init(GtkApplication *app, gdouble ui_scale, GdkMonitor *monitor);
 
 // Show notification with track info
-void notification_show(NotificationState *state, 
+void notification_show(NotificationState *state,
                        const gchar *title,
-                       const gchar *artist, 
+                       const gchar *artist,
                        const gchar *art_url,
                        const gchar *notification_type);
 
