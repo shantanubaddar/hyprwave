@@ -3,15 +3,18 @@
 
 #include <glib.h>
 
-// Get the path to an icon file
-// Tries in order: ./icons/, ~/.local/share/hyprwave/icons/, /usr/share/hyprwave/icons/
+// Find icon file in local, user, or system directories
+// Returns newly allocated string - caller must free with free_path()
 gchar* get_icon_path(const gchar *icon_name);
 
-// Get the path to style.css
-// Tries in order: ./style.css, ~/.local/share/hyprwave/style.css, /usr/share/hyprwave/style.css
+// Find style.css in local, user, or system directories
+// Returns newly allocated string - caller must free with free_path()
 gchar* get_style_path(void);
 
-// Free path string
+// Helper to free paths returned by get_*_path functions
 void free_path(gchar *path);
+
+// Free cached path lookup state on shutdown
+void paths_cleanup(void);
 
 #endif // PATHS_H
