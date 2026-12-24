@@ -14,6 +14,8 @@ typedef enum {
 typedef struct {
     ScreenEdge edge;
     int margin;
+    GtkLayerShellLayer layer;   // background, bottom, top, or overlay (default: overlay)
+    int exclusive_zone;         // 0 = respect other bars, -1 = overlap everything
     gboolean is_vertical;
     gchar *monitor_name;        // Optional output connector (e.g. "DP-1", "eDP-1"), NULL = default
     gboolean auto_scale;        // Auto-adjust whole UI from screen size (768p baseline)
