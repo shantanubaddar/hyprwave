@@ -1,10 +1,10 @@
-# hyprwave - v1.1 (STABLE)
+# hyprwave - v2.0
 
-A sleek, modern music control bar for Wayland compositors (Hyprland, Niri, Sway, etc.) with MPRIS integration, 14 built-in themes, and dynamic customization.
+A sleek, modern music control bar for Wayland compositors (Hyprland, Niri, Sway, MangoWM, etc.) with MPRIS integration, 15 built-in themes, Liquid Glass, custom button icons, automatic + manual scaling, and live customization.
 
 hyprwave is officially complete!
 
-**NEW in v1.0:** Dynamic position switching, theme system with 14 pre-made themes, smooth animations for all changes!
+**NEW in v2.0:** Auto & 1x–4x Scaling, Liquid Glass (tunable opacity), Custom Button Icons, Multi-Monitor Support, Tokyo Night Theme, Visualizer Sensitivity, Inline Artwork Support, and a complete stability/performance overhaul.
 
 Built and primarily tested on Niri, for all Wayland compositors that support GTK4 and GTK4-layer-shell.
 
@@ -12,17 +12,20 @@ Check out the subreddit for posting your rices, themes, favorite albums -> https
 
 # Your Control Bar, Your Imagination
 
-<img width="870" height="282" alt="verticle-control-bar" src="https://github.com/user-attachments/assets/04b4c73d-0cee-4fea-a596-8b80942bdbf1" /><br>
+<img width="1296" height="425" alt="image" src="https://github.com/user-attachments/assets/a1e84545-287d-4209-8aa0-ca9c9d48c237" />
+
+<img width="1296" height="425" alt="image" src="https://github.com/user-attachments/assets/3fd57515-4a55-4cbd-bba2-9850db5502e1" />
+
 
 <img width="289" height="301" alt="image" src="https://github.com/user-attachments/assets/53a82a39-b073-4b05-8aaf-bdc3698a0fe9" />
 
 <img width="240" height="314" alt="image" src="https://github.com/user-attachments/assets/7085b6b7-35d6-4cb7-8256-875929546b42" />
 
-Style hyprwave to your taste with 14 built-in themes, or create your own!
+Style hyprwave to your taste with 15 built-in themes, or create your own!
 
 ## Built-in Themes
 
-HyprWave v1.0 includes 14 stunning themes:
+hyprwave v2.0 includes 15 stunning themes:
 
 - **mystic-portal** - Purple/pink portal with blue depths (default)
 - **nebula** - Deep space with orange stars and teal nebulae
@@ -38,8 +41,9 @@ HyprWave v1.0 includes 14 stunning themes:
 - **lucid-dreaming** - Dark base with vibrant pink/purple/cyan retro
 - **neo-lights** - Dark base with multi-color neon accents
 - **deathstar** - Dark smoky with silver/cyan racing aesthetic
+- **tokyo-night** - Deep twilight indigo with electric blue and violet accents (NEW in v2.0)
 
-Switch instantly with `hyprwave-toggle set-theme <name>`!
+Switch instantly (live hot-reload, no restart!) with `hyprwave-toggle set-theme <name>`!
 
 ## OCTANE THEME 
 
@@ -50,7 +54,7 @@ Switch instantly with `hyprwave-toggle set-theme <name>`!
 
 <img width="629" height="351" alt="2026-01-29 18-10-19" src="https://github.com/user-attachments/assets/88fab7b1-160e-496d-9836-27cc5db8dbd5" />
 
-Check out THEMES.md to see all 14 themes with previews!
+Check out THEMES.md to see theme palettes and previews!
 
 ## Screenshots & GIFs
 
@@ -103,55 +107,93 @@ https://github.com/user-attachments/assets/c4e84d3c-c93f-4bfe-b5e9-f7888b3b8b53
 
 ## Features
 
-- **14 Built-in Themes** - From minimalist to vibrant, switch themes instantly (NEW in v1.0)
-- **Dynamic Position Switching** - Move HyprWave to any edge on-the-fly (NEW in v1.0)
-- **Custom Theme Support** - Create and share your own themes easily (NEW in v1.0)
-- **Elegant Design** - Glassmorphic UI with smooth animations
-- **MPRIS Integration** - Works with Spotify, VLC, and any MPRIS-compatible player
-- **Album Art Display** - Fetches and displays album artwork
-- **Live Progress Tracking** - Real-time progress bar with countdown timer
-- **Full Playback Controls** - Play/Pause, Next, Previous buttons
-- **Media Control Keybinds** - Direct keyboard shortcuts for play/pause, next, previous
-- **Expandable Panel** - Toggle to reveal detailed track information
-- **Volume Control** - Double-click album cover to show/hide volume slider
-- **Audio Visualizer** - Real-time audio visualization with idle mode animation
-- **Dot Matrix Display** - 8-bit style scrolling text for vertical layouts
-- **Idle Mode** - Automatically morphs into visualizer/display after inactivity
-- **Now Playing Notifications** - Elegant slide-in notifications for track changes
-- **Configurable Layout** - Position on any screen edge (left, right, top, bottom)
-- **Layer & Exclusive Zone Control** - Choose which layer to render on and whether to overlap other surfaces like waybar
-- **Gaming Support** - Control music during gameplay without moving mouse
-- **Minimal Resource Usage** - ~80-95MB RAM, <0.3% CPU, drops to 20-30MB in idle mode
+- **15 Built-in Themes** - From minimalist to vibrant (including `tokyo-night`), switch themes live with zero restart
+- **Liquid Glass Mode (NEW in v2.0)** - Translucent frosted glass styling with specular highlights and tunable opacity (`0.15`–`0.95`), pairs with compositor backdrop blur
+- **Custom Control Button Icons (NEW in v2.0)** - Swap `play`, `pause`, `next`, and `previous` icons with your own PNG/SVG/JPG/WebP images right in `config.conf`
+- **Auto & Custom Scaling (NEW in v2.0)** - Automatically adapts to your monitor resolution (`auto_scale = true`) plus live `1x`–`4x` expanded card ratios (`card_scale`)
+- **Multi-Monitor Support (NEW in v2.0)** - Pin HyprWave & notifications to a specific output (`monitor = DP-1`), and notifications never escape onto adjacent screens
+- **Dynamic Position Switching** - Move HyprWave to any edge on-the-fly
+- **Custom Theme Support** - Create and share your own themes easily
+- **MPRIS Integration** - Works with Spotify, VLC, Orchard, web browsers, and any MPRIS2 player (including inline `data:` base64 and local artwork)
+- **Live Progress & Volume Controls** - Theme-matched GTK4 sliders with double-click or keybind (`hyprwave-toggle volume`) toggle
+- **Audio Visualizer** - Real-time PipeWire/PulseAudio visualization with configurable sensitivity (`sensitivity = 1.0`) and automatic corking when idle
+- **Dot Matrix Display** - Theme-colored 8-bit scrolling text for vertical layouts (with optional `show_text = false` timer-only mode)
+- **Now Playing Notifications** - Clean `GtkRevealer` slide-in notifications for track changes
+- **Layer & Exclusive Zone Control** - Choose which layer (`background`, `bottom`, `top`, `overlay`) to render on and overlap behavior
+- **Gaming Support** - Control music during gameplay without touching the mouse
+- **Optimized Resource Usage** - ~15–20MB private RAM (~60–75MB RSS), <0.1% idle CPU, plus opt-in `low_memory = true` Cairo mode
 - **Dynamic Island Inspired Animation** - Smooth morphing transitions between modes
 
-### Theme System (NEW in v1.0)
+### Theme System (Live Reload in v2.0)
 
-Switch between 14 beautiful pre-made themes instantly:
+Switch between 15 pre-made themes instantaneously via `SIGHUP` (no process restart!):
 
 ```bash
-hyprwave-toggle set-theme nebula      # Deep space theme
-hyprwave-toggle set-theme octane      # Minimalist black/white
-hyprwave-toggle set-theme glacier     # Icy blue and white
-hyprwave-toggle set-theme love-sick   # Hot pink neon
+hyprwave-toggle set-theme tokyo-night  # Deep twilight indigo & electric blue
+hyprwave-toggle set-theme nebula       # Deep space theme
+hyprwave-toggle set-theme octane       # Minimalist black/white
+hyprwave-toggle set-theme glacier      # Icy blue and white
+hyprwave-toggle set-theme love-sick    # Hot pink neon
 ```
 
-HyprWave will smoothly slide out, apply the new theme, and slide back in with the new colors!
-
 **Theme Features:**
-- Instant switching with smooth animations
-- 14 carefully designed color palettes
+- Instant live CSS hot-reload (no audio/D-Bus disconnect)
+- 15 carefully designed color palettes
+- Theme-matched vertical dot-matrix font & symbolic volume icons (works on both dark and light themes)
 - User themes take priority over system themes
-- Easy to create your own (see Customization section)
-- Share themes with the community
 
 **Example:-**
 
-
 https://github.com/user-attachments/assets/c3f54fad-f519-4b22-b707-e4f87544620e
 
+### Liquid Glass (NEW in v2.0)
 
+<img width="810" height="425" alt="image" src="https://github.com/user-attachments/assets/e0d6ff78-5580-431a-bbab-63200f0ff00c" />
 
-### Dynamic Position Switching (NEW in v1.0)
+Toggle Liquid Glass and tune the frost opacity (`0.15` to `0.95`) live:
+```bash
+hyprwave-toggle set-glass on
+hyprwave-toggle set-glass off
+hyprwave-toggle set-glass 0.55   # Any value between 0.15 and 0.95
+```
+
+For true frosted backdrop blur behind the glass pill, enable layer blur in your compositor (e.g. Hyprland):
+```conf
+layerrule = blur, hyprwave
+layerrule = ignorealpha 0.2, hyprwave
+layerrule = blur, hyprwave-notification
+layerrule = ignorealpha 0.2, hyprwave-notification
+```
+
+### Scaling (NEW in v2.0)
+
+HyprWave automatically adapts to your monitor's resolution (`auto_scale = true`, relative to a 768p baseline). You can also scale the expanded album card & volume bar live (`1x`–`4x` or `auto`):
+```bash
+hyprwave-toggle set-scale auto
+hyprwave-toggle set-scale 1
+hyprwave-toggle set-scale 2
+hyprwave-toggle set-scale 3
+hyprwave-toggle set-scale 4
+```
+
+<img width="1400" height="1237" alt="image" src="https://github.com/user-attachments/assets/f89918be-899d-43a6-be02-c32aef993e14" />
+
+### Custom Control Button Icons (NEW in v2.0)
+
+Replace the built-in `play`, `pause`, `next`, and `previous` icons with your own PNG, SVG, JPG, or WebP images in `~/.config/hyprwave/config.conf` (supports `~/` paths):
+
+```conf
+[Icons]
+play = ~/Pictures/icons/play.png
+pause = ~/Pictures/icons/pause.png
+next = ~/Pictures/icons/next.png
+previous = ~/Pictures/icons/prev.png
+size = 24
+```
+
+Reload icons live without restarting: `pkill -HUP -x hyprwave`. Leave any entry empty to fall back to the built-in icon.
+
+### Dynamic Position Switching
 
 Move HyprWave to any edge without editing config files:
 
@@ -162,57 +204,42 @@ hyprwave-toggle set-position top      # Move to top edge
 hyprwave-toggle set-position bottom   # Move to bottom edge
 ```
 
-Perfect for:
-- **Multi-monitor setups** - Move between screens on the fly
-- **Different workflows** - Vertical for music focus, horizontal for minimal
-- **Experimenting** - Try all positions to find your favorite
-- **Live streaming** - Reposition without restarting
-
 **Example:-**
-
 
 https://github.com/user-attachments/assets/25fbc88e-5ea7-4d47-835d-341270dfba24
 
-
-
 ### Audio Visualizer
 
-The visualizer captures your system audio playback and displays real-time frequency bars. After a configurable period of inactivity (default: 5 seconds), HyprWave automatically transitions from the control bar to an animated visualizer. Mouse movement restores the control buttons.
+The visualizer captures your system audio playback and displays real-time frequency bars. After a configurable period of inactivity, HyprWave morphs into an animated visualizer and automatically corks the PulseAudio stream when you leave idle mode or hide the bar.
 
 Features:
-- Real-time audio frequency visualization
+- Real-time audio frequency visualization (PipeWire/Hi-Fi sink safe)
+- Configurable sensitivity (`[Visualizer] sensitivity = 1.0`, range `0.1`–`20.0`) for quiet or loud listening
 - Smooth Dynamic Island-style morph animations
-- Configurable idle timeout
-- Option to disable visualizer completely
-- Works only in horizontal layouts (top/bottom edges)
+- Configurable idle timeout (`0` to disable)
+- Works in horizontal layouts (top/bottom edges)
 
-### Dot Matrix Display 
+### Dot Matrix Display
 
-Ever felt nostalgic about old mp3 players? Revive it with vertical mode! Features a minimalistic idle mode with:
-- Scrolling song and artist names
+Vertical mode features a retro 8-bit dot-matrix idle display with:
+- Theme-colored scrolling song and artist names (toggleable via `[VerticalDisplay] show_text = true|false`)
 - Animated PAUSE and PLAY indicators
-- Retro 8-bit dot matrix aesthetic
-- Mouse hover restores control bar
+- Mouse hover restores the control bar
 - Customizable font (replace VT323 with your own)
 
 ### Media Control Keybinds
 
-Control your music without touching the mouse! Perfect for:
-- **Gaming** - Skip tracks during gameplay without interrupting
-- **Keyboard-only workflows** - No need to move your hand to the mouse
-- **Quick access** - Instant play/pause, next, previous from any app
-
-Simply bind the media control commands to your preferred keys!
+Control your music without touching the mouse — even during fullscreen gameplay or when HyprWave is hidden!
 
 ### Now Playing Notifications
 
-Smooth slide-in notifications appear in the top-right corner when tracks change, showing album art, song title, and artist.
+Smooth `GtkRevealer` slide-in notifications appear in the top-right corner of your chosen monitor when tracks change, showing album art, song title, and artist (safe on multi-monitor setups).
 
 https://github.com/user-attachments/assets/7328c91b-c9fa-43ac-a8fd-8c63c9b676d3
 
 ### Volume Control
 
-Double-click the album cover to reveal the volume slider. Auto-hides after 3 seconds of inactivity.
+Double-click the album cover — or run `hyprwave-toggle volume` — to reveal the flush volume slider. Auto-hides after 3 seconds of inactivity.
 
 ## Installation
 
@@ -231,13 +258,11 @@ sudo dnf install gtk4-devel gtk4-layer-shell-devel pulseaudio-libs-devel glib-ne
 
 ### Arch(-based)
 
-HyprWave is available on the AUR! Install with:
+> **Note:** While the AUR is locked down, please install **v2.0** by [building from source](#building-from-source) below (`make && make install`) so you get the latest release.
 
 ```bash
 yay -S hyprwave
 ```
-
-The AUR package includes all 14 themes and the latest stable release.
 
 ### NixOS
 
@@ -274,30 +299,29 @@ make install
 
 The installer will:
 - Copy binary to `~/.local/bin/hyprwave`
-- Install resources to `~/.local/share/hyprwave/`
-- Install all 14 themes to `~/.local/share/hyprwave/themes/`
+- Install resources and icons to `~/.local/share/hyprwave/`
+- Install all 15 themes to `~/.local/share/hyprwave/themes/`
 - Install `hyprwave-toggle` script for keybinds
-- Create config at `~/.config/hyprwave/config.conf`
+- Create default config at `~/.config/hyprwave/config.conf` on first run
 
 ## Usage
 
 ### Quick Start
 
 1. **Install and run HyprWave**: `hyprwave`
-2. **Start a music player** (Spotify, VLC, etc.)
+2. **Start a music player** (Spotify, VLC, Orchard, Firefox, etc.)
 3. **Control your music** with on-screen controls or keybinds
-4. **Try different themes**: `hyprwave-toggle set-theme octane`
-5. **Change position**: `hyprwave-toggle set-position bottom`
+4. **Try different themes**: `hyprwave-toggle set-theme tokyo-night`
+5. **Try Liquid Glass & scaling**: `hyprwave-toggle set-glass 0.55` / `hyprwave-toggle set-scale 2`
+6. **Change position**: `hyprwave-toggle set-position bottom`
 
 ### Supported Music Players
 
 **Fully Supported:**
 - Spotify (Desktop app)
 - VLC Media Player
-- Any MPRIS2-compatible player (Rhythmbox, Audacious, MPD with mpDris2, etc.)
-
-**Limited Support:**
-- Web browsers - Basic controls only, limited metadata
+- Orchard, Rhythmbox, Audacious, Strawberry, MPD (with mpDris2), and any MPRIS2-compatible player
+- Web browsers (Firefox, Zen, Chromium) — including inline base64 `data:` artwork
 
 ## Configuration
 
@@ -309,24 +333,35 @@ Edit `~/.config/hyprwave/config.conf`:
 # HyprWave Configuration File
 
 [General]
-# Edge to anchor HyprWave to
-# Options: right, left, top, bottom
-# Note: You can also change this on-the-fly with: hyprwave-toggle set-position <edge>
+# Edge to anchor HyprWave to: right, left, top, bottom
 edge = right
 
-# Margin from the screen edge (in pixels)
+# Margin from the screen edge (in pixels, 0 allowed)
 margin = 10
 
-# Layer to render on (works on any wlr-layer-shell compositor)
-# Options: background, bottom, top, overlay
-# Use "top" to stay below fullscreen windows (same layer as waybar)
-# Use "overlay" to render above everything including fullscreen
-layer = top
+# Layer to render on: background, bottom, top, overlay
+layer = overlay
 
-# Exclusive zone controls surface overlap behavior
-# 0 = respect other surfaces' reserved space (e.g. waybar)
-# -1 = overlap everything, ignore other surfaces' exclusive zones
+# Exclusive zone: 0 = respect other bars (waybar), -1 = overlap everything
 exclusive_zone = 0
+
+# Auto-scale entire UI to monitor resolution (768p baseline)
+auto_scale = true
+
+# Expanded card size ratio: auto, 1, 2, 3, or 4
+card_scale = auto
+
+# Optional: pin HyprWave & notifications to a specific monitor (e.g. DP-1, eDP-1)
+monitor =
+
+# macOS Liquid Glass translucent/specular styling (pairs with compositor blur)
+liquid_glass = false
+
+# Liquid Glass frost opacity (0.15 = very sheer, 0.55 = balanced, 0.85 = dense frost)
+glass_opacity = 0.55
+
+# Opt-in software Cairo renderer to save ~12MB RAM on low-memory systems
+low_memory = false
 
 [Notifications]
 enabled = true
@@ -336,81 +371,74 @@ now_playing = true
 # Enable/disable visualizer (horizontal layout only)
 enabled = true
 
-# Idle timeout in seconds before visualizer appears
-# Set to 0 to disable auto-activation
+# Idle timeout in seconds before visualizer appears (0 to disable)
 idle_timeout = 5
+
+# Sensitivity multiplier for visualizer bars (default: 1.0, range: 0.1 - 20.0)
+sensitivity = 1.0
 
 [VerticalDisplay]
 enabled = true
 idle_timeout = 5
 
+# Show scrolling song/artist text in vertical idle mode (false = timer/status only)
+show_text = true
+
+[Icons]
+# Optional custom control button icons (PNG, SVG, JPG, WebP; supports ~/ paths)
+play =
+pause =
+next =
+previous =
+size = 20
+
 [MusicPlayer]
 preference = spotify,vlc,firefox,brave
 ```
 
-**Note:** Position and themes can be changed on-the-fly without editing config!
+**Note:** Position, themes, card scale, Liquid Glass, and custom icons can all be reloaded live!
 
-**Note:** The `layer` and `exclusive_zone` options use the `wlr-layer-shell` protocol and work on **any compatible Wayland compositor** (Hyprland, Sway, river, wayfire, Niri, etc.) — they are not Hyprland-specific.
+**Note:** `layer` and `exclusive_zone` use `wlr-layer-shell` and work on **any compatible Wayland compositor** (Hyprland, Niri, Sway, MangoWM, river, wayfire, etc.).
 
 ## Customization
 
 ### Switching Themes
 
-Change themes instantly:
+Change themes live (no restart):
 
 ```bash
-# Try any of the 14 built-in themes
+# Try any of the 15 built-in themes
+hyprwave-toggle set-theme tokyo-night
 hyprwave-toggle set-theme nebula
 hyprwave-toggle set-theme octane
 hyprwave-toggle set-theme midnight-city
 hyprwave-toggle set-theme glacier
 
 # List all available themes
-hyprwave-toggle set-theme invalid  # Shows theme list
+hyprwave-toggle set-theme
 ```
 
 ### Creating Custom Themes
 
-1. **Create themes directory (AUR users):**
+1. **Create themes directory (system install users):**
    ```bash
    mkdir -p ~/.local/share/hyprwave/themes
    ```
 
 2. **Copy a template:**
    ```bash
-   # AUR users
-   cp /usr/share/hyprwave/themes/mystic-portal.css ~/.local/share/hyprwave/themes/my-theme.css
-   
-   # Local install users
-   cd ~/.local/share/hyprwave/themes
-   cp mystic-portal.css my-theme.css
+   cp ~/.local/share/hyprwave/themes/mystic-portal.css ~/.local/share/hyprwave/themes/my-theme.css
    ```
 
 3. **Edit the CSS variables:**
    ```bash
    nano ~/.local/share/hyprwave/themes/my-theme.css
    ```
-   
-   Customize the `:root` variables:
-   - Background colors
-   - Button colors (play, expand, default)
-   - Progress bar gradients
-   - Text colors
-   - Border and shadow effects
-   - Visualizer bar gradients
 
-4. **Apply your theme:**
+4. **Apply your theme live:**
    ```bash
    hyprwave-toggle set-theme my-theme
    ```
-
-### Sharing Themes
-
-Share your custom themes with the community!
-
-1. Upload your `.css` file to [r/hyprwave](https://www.reddit.com/r/hyprwave/)
-2. Others can download and copy to their themes folder
-3. Popular themes may be included in future releases!
 
 ## Keybinds
 
@@ -422,17 +450,16 @@ Add to `~/.config/hypr/hyprland.conf`:
 # HyprWave - Window Controls
 bind = SUPER_SHIFT, M, exec, hyprwave-toggle visibility
 bind = SUPER, M, exec, hyprwave-toggle expand
+bind = SUPER, V, exec, hyprwave-toggle volume
 
 # HyprWave - Media Controls
 bind = SUPER, P, exec, hyprwave-toggle play
 bind = SUPER, PERIOD, exec, hyprwave-toggle next
 bind = SUPER, COMMA, exec, hyprwave-toggle prev
 
-# HyprWave - Theme Switching (v1.0)
-bind = SUPER_SHIFT, T, exec, hyprwave-toggle set-theme nebula
-bind = SUPER_CTRL, T, exec, hyprwave-toggle set-theme octane
-
-# HyprWave - Position Switching (v1.0)
+# HyprWave - Live Customization (v2.0)
+bind = SUPER_SHIFT, T, exec, hyprwave-toggle set-theme tokyo-night
+bind = SUPER_SHIFT, G, exec, hyprwave-toggle set-glass on
 bind = SUPER_SHIFT, LEFT, exec, hyprwave-toggle set-position left
 bind = SUPER_SHIFT, RIGHT, exec, hyprwave-toggle set-position right
 bind = SUPER_SHIFT, UP, exec, hyprwave-toggle set-position top
@@ -450,16 +477,15 @@ binds {
     // Window Controls
     MOD+SHIFT+M { spawn-sh "hyprwave-toggle visibility"; }
     MOD+M { spawn-sh "hyprwave-toggle expand"; }
+    MOD+V { spawn-sh "hyprwave-toggle volume"; }
     
     // Media Controls
     MOD+P { spawn-sh "hyprwave-toggle play"; }
     MOD+PERIOD { spawn-sh "hyprwave-toggle next"; }
     MOD+COMMA { spawn-sh "hyprwave-toggle prev"; }
     
-    // Theme Switching (v1.0)
-    MOD+SHIFT+T { spawn-sh "hyprwave-toggle set-theme nebula"; }
-    
-    // Position Switching (v1.0)
+    // Live Customization (v2.0)
+    MOD+SHIFT+T { spawn-sh "hyprwave-toggle set-theme tokyo-night"; }
     MOD+SHIFT+LEFT { spawn-sh "hyprwave-toggle set-position left"; }
     MOD+SHIFT+RIGHT { spawn-sh "hyprwave-toggle set-position right"; }
     MOD+SHIFT+UP { spawn-sh "hyprwave-toggle set-position top"; }
@@ -477,16 +503,15 @@ Add to `~/.config/sway/config`:
 # Window Controls
 bindsym $mod+Shift+M exec hyprwave-toggle visibility
 bindsym $mod+M exec hyprwave-toggle expand
+bindsym $mod+V exec hyprwave-toggle volume
 
 # Media Controls
 bindsym $mod+P exec hyprwave-toggle play
 bindsym $mod+period exec hyprwave-toggle next
 bindsym $mod+comma exec hyprwave-toggle prev
 
-# Theme Switching (v1.0)
-bindsym $mod+Shift+T exec hyprwave-toggle set-theme nebula
-
-# Position Switching (v1.0)
+# Live Customization (v2.0)
+bindsym $mod+Shift+T exec hyprwave-toggle set-theme tokyo-night
 bindsym $mod+Shift+Left exec hyprwave-toggle set-position left
 bindsym $mod+Shift+Right exec hyprwave-toggle set-position right
 bindsym $mod+Shift+Up exec hyprwave-toggle set-position top
@@ -528,17 +553,17 @@ Control your music during gameplay without touching the mouse!
 
 ### Black box around HyprWave (Hyprland)
 
-Add to `hyprland.conf`:
+If you see a dark box around HyprWave when **not** using Liquid Glass:
 ```conf
 layerrule = noblur, hyprwave
 layerrule = noblur, hyprwave-notification
 ```
 
-### Theme/Position changes not working
+### Theme/Position/Scale changes not working
 
 1. Ensure HyprWave is running
-2. Test manually: `hyprwave-toggle set-theme nebula`
-3. For AUR users: First theme change creates `~/.local/share/hyprwave/`
+2. Test manually: `hyprwave-toggle set-theme tokyo-night`
+3. Make sure you're running the v2.0 binary (`which hyprwave`)
 
 ### Other Issues
 
@@ -546,41 +571,49 @@ See [GitHub Issues](https://github.com/shantanubaddar/hyprwave/issues) for commo
 
 ## Technical Details
 
-- **Language:** C
+- **Language:** C (`-O2 -Wall -Wextra`)
 - **GUI:** GTK4
 - **Layer Shell:** gtk4-layer-shell
-- **Audio:** PulseAudio
+- **Audio:** PulseAudio / PipeWire
 - **IPC:** D-Bus (MPRIS2)
-- **Memory:** ~80-95MB RAM (base), ~100-110MB with visualizer
-- **CPU:** <0.3% idle, <2% with visualizer
+- **Memory:** ~15–20MB private RAM (~60–75MB RSS; opt-in `low_memory = true` Cairo mode drops ~12MB further)
+- **CPU:** <0.1% idle (visualizer corked when not active), <2% with active visualizer
 
 ### File Paths
 
-**System Install (AUR):**
+**Local Install (`make install`):**
+- Binary: `~/.local/bin/hyprwave` & `~/.local/bin/hyprwave-toggle`
+- Resources: `~/.local/share/hyprwave/`
+- Themes: `~/.local/share/hyprwave/themes/`
+
+**System Install:**
 - Binary: `/usr/bin/hyprwave`
 - System resources: `/usr/share/hyprwave/`
 - System themes: `/usr/share/hyprwave/themes/`
-- User themes: `~/.local/share/hyprwave/themes/`
-- User CSS: `~/.local/share/hyprwave/style.css`
-
-**Local Install:**
-- Binary: `~/.local/bin/hyprwave`
-- Resources: `~/.local/share/hyprwave/`
-- Themes: `~/.local/share/hyprwave/themes/`
+- User overrides: `~/.local/share/hyprwave/themes/` & `~/.local/share/hyprwave/style.css`
 
 **Config:** `~/.config/hyprwave/config.conf`
 
 ## Changelog
 
-### v1.0 (STABLE - Latest)
+### v2.0 (Latest)
+- **NEW:** Automatic screen-size UI scaling (`auto_scale = true`) + live `1x`–`4x` expanded card ratios (`card_scale` / `hyprwave-toggle set-scale`)
+- **NEW:** macOS Liquid Glass mode (`liquid_glass = true`, tunable `glass_opacity = 0.15..0.95`, `hyprwave-toggle set-glass`) compatible with all 15 themes
+- **NEW:** Custom control button icons (`[Icons]` `play`, `pause`, `next`, `previous`, `size`) supporting PNG/SVG/JPG/WebP and `~/` paths with live `SIGHUP` reload
+- **NEW:** Built-in `tokyo-night` theme (15 themes total) and `hyprwave-toggle volume` keybind
+- **NEW:** Multi-monitor pinning (`monitor =`) and `GtkRevealer`-based notifications that never escape onto a second monitor (#23)
+- **NEW:** Visualizer sensitivity multiplier (`[Visualizer] sensitivity = 1.0`, #22) and PipeWire/Hi-Fi-safe audio capture (#18)
+- **NEW:** Inline `data:image/...;base64,...` and bare-path album art support (fixes Orchard & web players, #25)
+- **NEW:** `[VerticalDisplay] show_text = true|false` option (#18) and opt-in `low_memory = true` Cairo mode + `malloc_trim(0)`
+- **FIX:** Async-signal-safe `SIGUSR1`/`SIGUSR2`/`SIGHUP`/`SIGRTMIN..+3` handlers (fixes media keybinds killing HyprWave, #19)
+- **FIX:** Live `SIGHUP` theme/scale/glass/icon hot-reload, fixed `GError` double-free crash on partial configs, PulseAudio teardown race, dangling volume proxy, cohesive GTK4 sliders + symbolic volume icons, theme-colored vertical dot-matrix text, async HTTP album art, PA corking + gated visualizer loop, and `DESTDIR`-safe `Makefile`
+
+### v1.0
 - **NEW:** Theme system with 14 pre-made themes
 - **NEW:** Dynamic position switching
 - **NEW:** Custom theme support
-- **NEW:** Smooth animations for all changes
 - **NEW:** `set-theme` and `set-position` commands
 - Improved path handling for AUR/local installs
-- User themes override system themes
-- **STABLE RELEASE** - Production ready!
 
 ## Contributing
 
